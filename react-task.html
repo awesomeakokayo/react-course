@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Task</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+      function LoginForm() {
+        return (
+            <> 
+                <p>Hello, welcome to my website</p>
+                <div>
+                    <input placeholder='Email'/>
+                </div>
+                <div>
+                    <input placeholder='Password' type='password'/>
+                </div>
+                <div>
+                    <button>Login</button> 
+                    <button>Sign up</button>
+                </div>
+            </>
+        )
+      }
+
+      function ProductDetails({product, price, dprice}) {
+        return (
+            <div>
+                <p>
+                    {product}
+                </p>
+                <p>
+                    Price: ${price}
+                </p>
+                <p>
+                    Discount price: ${dprice}
+                </p>
+                <button>Add to Cart</button>
+            </div>
+        )
+      }
+
+      function App() {
+        return (
+          <>
+            <ProductDetails 
+            product = "Cotton socks"
+            price = "10.90"
+            dprice = "5.45"
+           />
+
+           <ProductDetails 
+            product = "Tennis balls"
+            price = "6.00"
+            dprice = "--"
+           />
+
+           <ProductDetails 
+            product = "T-Shirt"
+            price = "7.99"
+            dprice = "--"
+           />
+          </>
+        );
+      }
+
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>
+

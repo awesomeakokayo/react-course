@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Basics</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+ 
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      const button = <button>hello</button>;
+      const paragraph = <p>paragraph of text {2 + 2}</p>;
+      const socks = 10
+      const shirts = 8
+      const productCost = (socks + 2*shirts)
+      const shippingCost = 5
+      console.log(productCost)
+      
+      function renderClock() {
+        const date = dayjs().format('HH:mm:ss')
+        const div = (
+          <div>
+            <p>Product cost: ${productCost}</p>
+            <p>Shipping cost: ${shippingCost}</p>
+            <p>Total cost: ${productCost + shippingCost}</p>
+            <button>Place your order</button>
+            <p>Current time: {date}</p>
+          </div>
+        );
+
+        const container = document.querySelector('.js-container');
+        const root = ReactDOM.createRoot(container)
+        root.render(div);
+      }
+      renderClock()
+      
+      setInterval(() => {
+        renderClock();
+      }, 1000);
+    </script>
+  </body>
+</html>
+
