@@ -31,14 +31,14 @@
         )
       }
 
-      function ProductDetails({product, price, dprice}) {
+      function ProductDetails({product, price, dprice, source}) {
         return (
             <div>
                 <p>
                     {product}
                 </p>
                 <p>
-                    Price: ${price}
+                    Price: $ <del>{price}</del>
                 </p>
                 <p>
                     Discount price: ${dprice}
