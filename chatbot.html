@@ -25,20 +25,6 @@
       }
 
       function ChatMessage({ message, sender }) {
-        // const message = props.message;
-        // const sender = props.sender;
-        // const { message, sender } = props;
-
-        /*
-        if (sender === 'robot') {
-          return (
-            <div>
-              <img src="robot.png" width="50" />
-              {message}
-            </div>
-          )
-        }
-        */
 
         return (
           <div>
@@ -53,26 +39,54 @@
         );
       }
 
+      function ChatMessages() {
+        const array = React.useState([{
+          message: 'hello Chatbot',
+          sender: 'user',
+          id: 'id1'
+        }, {
+          message: 'Hello! how can I help you?',
+          sender: 'robot',
+          id: 'id2' 
+        }, {
+          message: 'Can you get me todays date?',
+          sender: 'user',
+          id: 'id3'
+        }, {
+          message: 'Today is October 17',
+          sender: 'robot',
+          id: 'id4'
+        }]);
+        const chatMessages = array[0];
+        const setChatMessages = array [1];
+
+        function sendMessage() {
+          setChatMessages([
+            ...chatMessages
+          ]);
+        }
+        
+        return (
+        <>
+          <button onClick={sendMessage}>Send Message</button>
+          {chatMessages.map((chatMessage) => {
+            return (
+              <ChatMessage 
+                message={chatMessage.message}
+                sender={chatMessage.sender}
+                key={chatMessage.id}
+              />
+            );
+          })}
+        </>
+        );
+      }
+
       function App() {
         return (
           <> 
             <ChatInput />
-            <ChatMessage 
-              message="Hello chatbot" 
-              sender="user" 
-            />
-            <ChatMessage 
-              message="Hello! how can I help you?" 
-              sender="robot" 
-            />
-            <ChatMessage 
-              message="can you get me today's date?"  
-              sender="user" 
-            />
-            <ChatMessage 
-              message="Today is October 17" 
-              sender="robot" 
-            />
+            <ChatMessages />
           </>
         );
       }
